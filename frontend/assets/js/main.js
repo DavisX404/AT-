@@ -1,8 +1,9 @@
 const $=(s,root=document)=>root.querySelector(s);const $$=(s,root=document)=>[...root.querySelectorAll(s)];
 const body=document.body;
 // Current page navigation state
-const current=body.dataset.page;const navMap={home:'home',association:'association',activities:'activities',agenda:'agenda',shop:'shop',contact:'contact'};
+const current=body.dataset.page;const navMap={home:'home',association:'association',activities:'activities',agenda:'agenda',shop:'shop',contact:'contact',festival:'festival',faq:'faq',gallery:'gallery',members:'members'};
 const navKey=navMap[current];if(navKey){const link=$(`[data-nav="${navKey}"]`);if(link)link.classList.add('active');}
+const authEnabled=window.ATPLUS_CONFIG?.authEnabled===true;$$('[data-auth-nav]').forEach(link=>{link.hidden=!authEnabled;});
 // Mobile navigation
 const menuButton=$('.menu-toggle');menuButton?.addEventListener('click',()=>{const open=body.classList.toggle('menu-open');menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Fermer le menu':'Ouvrir le menu');});
 $$('.main-nav a').forEach(a=>a.addEventListener('click',()=>{body.classList.remove('menu-open');menuButton?.setAttribute('aria-expanded','false');}));

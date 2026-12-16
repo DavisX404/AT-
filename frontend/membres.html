@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Connectez-vous ou créez un compte membre de l’association Toujours Plus +.">
+  <meta name="theme-color" content="#f8f5ef">
+  <title>Espace membres | AT+ — Association Toujours Plus +</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css"><link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body data-page="members">
+<header class="site-header" id="top"><div class="container nav-wrap">
+  <a class="brand" href="index.html" aria-label="AT+ - Accueil"><img src="assets/img/logo-atplus.webp" alt="Association Toujours Plus +" class="brand-logo"><span class="brand-caption">Culture <i>·</i> Partage <i>·</i> Créativité</span></a>
+  <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span></button>
+  <nav class="main-nav" aria-label="Navigation principale">
+    <a href="index.html" data-nav="home">Accueil</a><a href="association.html" data-nav="association">L'association</a><a href="activites.html" data-nav="activities">Activités</a><a href="agenda.html" data-nav="agenda">Agenda</a><a href="boutique.html" data-nav="shop">AT+ Shop</a><a href="festival.html" data-nav="festival">Festival</a><a href="faq.html" data-nav="faq">FAQ</a><a href="galerie.html" data-nav="gallery">Galerie</a><a href="membres.html" data-nav="members" data-auth-nav hidden>Espace membres</a><a class="nav-contact" href="contact.html" data-nav="contact">Nous contacter <span>↗</span></a>
+  </nav>
+</div></header>
+<main>
+  <section class="page-hero compact-hero"><div class="container"><div class="eyebrow reveal"><span class="eyebrow-dot"></span> ESPACE MEMBRES</div><h1 class="reveal delay-1">Un espace pour <em>participer.</em></h1><p class="hero-lead reveal delay-2">Connectez-vous pour partager vos commentaires et accéder aux fonctions réservées aux membres.</p></div></section>
+  <section class="section members-section"><div class="container">
+    <div class="auth-unavailable" data-auth-disabled><div class="section-kicker"><span class="kicker-line"></span> ACCÈS NON ACTIVÉ EN LIGNE</div><h2 class="section-title">La connexion sera disponible lorsque le backend sera hébergé.</h2><p class="section-text">Cette version publique est publiée sur GitHub Pages, qui ne peut pas exécuter le serveur de comptes. L’inscription et la connexion sont activées uniquement lorsque le site est lancé en local avec son backend.</p><a href="contact.html#adhesion" class="btn btn-outline">Contacter l’association <span>↗</span></a></div>
+    <div data-auth-only hidden>
+      <div class="auth-panel" data-auth-forms>
+        <form class="auth-card" data-login-form><div class="section-kicker"><span class="kicker-line"></span> DÉJÀ MEMBRE ?</div><h2>Connexion</h2><label>Adresse e-mail<input name="email" type="email" autocomplete="username" required></label><label>Mot de passe<input name="password" type="password" autocomplete="current-password" required></label><button class="btn btn-primary" type="submit">Se connecter <span>↗</span></button><p class="form-help" data-login-message role="status"></p></form>
+        <form class="auth-card" data-register-form><div class="section-kicker"><span class="kicker-line"></span> NOUVEAU COMPTE</div><h2>Inscription</h2><label>Nom affiché<input name="name" autocomplete="name" maxlength="100" required></label><label>Adresse e-mail<input name="email" type="email" autocomplete="email" required></label><label>Mot de passe<input name="password" type="password" autocomplete="new-password" minlength="12" required><small>12 caractères minimum.</small></label><button class="btn btn-primary" type="submit">Créer mon compte <span>↗</span></button><p class="form-help" data-register-message role="status"></p></form>
+      </div>
+      <section class="member-dashboard" data-member-dashboard hidden>
+        <div class="member-welcome"><div><div class="section-kicker"><span class="kicker-line"></span> COMPTE CONNECTÉ</div><h2>Bonjour, <span data-account-name></span>.</h2><p data-account-role></p></div><button class="btn btn-outline" type="button" data-logout>Se déconnecter</button></div>
+        <form class="auth-card password-change" data-change-password-form hidden><h3>Choisissez un nouveau mot de passe</h3><label>Nouveau mot de passe<input name="password" type="password" minlength="12" autocomplete="new-password" required></label><button class="btn btn-primary" type="submit">Mettre à jour <span>↗</span></button><p class="form-help" data-password-message role="status"></p></form>
+        <section class="admin-panel" data-admin-panel hidden>
+          <div class="section-kicker"><span class="kicker-line"></span> OUTILS D’ADMINISTRATION</div><h2>Gérer la boutique et les comptes</h2>
+          <form class="admin-form" data-admin-product-form><input type="hidden" name="id"><label>Nom du produit<input name="name" maxlength="120" required></label><label>Catégorie<input name="category" maxlength="60" required></label><label>Description<textarea name="description" maxlength="4000" required></textarea></label><label>Prix en euros (laisser vide si sur devis)<input name="price" type="number" min="0" step="0.01"></label><label>Image du site (chemin /assets/...)<input name="imageUrl" placeholder="/assets/img/..."></label><label class="checkbox-label"><input name="active" type="checkbox" checked> Visible dans la boutique</label><div class="form-actions"><button class="btn btn-primary" type="submit" data-product-submit>Ajouter le produit <span>↗</span></button><button class="btn btn-outline" type="button" data-product-cancel hidden>Annuler</button></div><p class="form-help" data-product-message role="status"></p></form>
+          <div class="admin-block"><h3>Produits</h3><div class="admin-list" data-admin-products></div></div>
+          <form class="admin-form" data-admin-member-form><h3>Créer un compte membre</h3><p>Un mot de passe temporaire est généré et affiché une seule fois après création.</p><label>Nom affiché<input name="name" maxlength="100" required></label><label>Adresse e-mail<input name="email" type="email" required></label><button class="btn btn-outline" type="submit">Créer le compte</button><p class="form-help" data-member-message role="status"></p></form>
+          <div class="admin-block"><h3>Comptes</h3><div class="admin-list" data-admin-users></div></div>
+          <div class="admin-block"><h3>Commentaires</h3><div class="admin-list" data-admin-comments></div></div>
+        </section>
+      </section>
+    </div>
+  </div></section>
+</main>
+<footer class="site-footer"><div class="container footer-top">
+  <div class="footer-brand"><img src="assets/img/logo-atplus.webp" alt="Association Toujours Plus +"><p>Faire grandir les idées, les talents et les liens qui nous rassemblent.</p></div>
+  <div class="footer-col"><h3>Explorer</h3><a href="association.html">L'association</a><a href="activites.html">Activités & ateliers</a><a href="agenda.html">Événements & stages</a><a href="festival.html">Festival</a><a href="boutique.html">La boutique</a><a href="faq.html">FAQ</a><a href="galerie.html">Galerie</a></div>
+  <div class="footer-col"><h3>Nous rencontrer</h3><p>Centre Culturel Bordeblance<br>5 rue Yves-Roquette, 31100 Toulouse</p><p>Salle Polyvalente<br>6 rue Ferdinand de Lesseps, 31100 Toulouse</p></div>
+  <div class="footer-col"><h3>Restons en lien</h3><a href="mailto:toujoursplus1000@gmail.com">toujoursplus1000@gmail.com</a><a href="tel:+33764298249">07 64 29 82 49</a><a href="contact.html" class="footer-pill">Écrire à AT+ <span>↗</span></a></div>
+</div><div class="container footer-bottom"><span>© <span data-year></span> Association Toujours Plus +</span><span>Un peu plus de culture, chaque jour. <b>AT+</b></span><a href="#top" class="back-top">Retour en haut ↑</a></div></footer>
+<div class="toast" role="status" aria-live="polite"></div>
+<script src="config.js"></script><script type="module" src="assets/js/main.js"></script><script type="module" src="assets/js/auth.js"></script>
+</body>
+</html>
